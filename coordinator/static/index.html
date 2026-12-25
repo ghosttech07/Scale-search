@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScaleSearch</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body data-view="logs">
+<svg hidden>
+  <symbol id="i-search" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></symbol>
+  <symbol id="i-close" viewBox="0 0 16 16"><path d="m4 4 8 8M12 4l-8 8"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 16 16"><path d="m6 4 4 4-4 4"/></symbol>
+</svg>
+
+<header>
+  <h1>ScaleSearch</h1>
+  <p id="health" role="status">Connecting</p>
+  <button id="demo" type="button" aria-pressed="false">Send demo logs</button>
+</header>
+
+<form id="search" role="search">
+  <div class="query">
+    <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+    <input name="q" type="search" autocomplete="off" spellcheck="false" aria-label="Words to find"
+      placeholder="Search for words in logs" aria-keyshortcuts="/">
+    <kbd aria-hidden="true">/</kbd>
+    <button type="submit">Search</button>
+  </div>
+  <fieldset>
+    <legend class="sr">Level</legend>
+    <label><input type="radio" name="level" value="" checked><span>All levels</span></label>
+    <label><input type="radio" name="level" value="ERROR"><span>Error</span></label>
+    <label><input type="radio" name="level" value="WARN"><span>Warn</span></label>
+    <label><input type="radio" name="level" value="INFO"><span>Info</span></label>
+  </fieldset>
+  <select name="range" aria-label="Time range">
+    <option value="">All time</option>
+    <option value="900">Last 15 minutes</option>
+    <option value="3600">Last hour</option>
+    <option value="86400">Last 24 hours</option>
+    <option value="604800">Last 7 days</option>
+  </select>
+  <button id="live" type="button" aria-pressed="false">Live tail</button>
+  <div id="chips"></div>
+</form>
+
+<nav aria-label="View">
+  <button type="button" data-show="logs" aria-pressed="true">Logs</button>
+  <button type="button" data-show="cluster" aria-pressed="false">Cluster</button>
+</nav>
+
+<main>
+  <section id="volume" aria-labelledby="total">
+    <div class="line">
+      <h2 id="total">Searching</h2>
+      <p id="timing"></p>
+      <ul class="key"><li class="error">Error</li><li class="warn">Warn</li><li class="other">Other</li></ul>
+    </div>
+    <div class="plot" id="bars"></div>
+  </section>
+  <div id="results" aria-live="off"></div>
+  <button id="older" type="button" hidden>Load older logs</button>
+</main>
+
+<aside aria-label="Cluster">
+  <section>
+    <h2>Where logs live</h2>
+    <div id="ring"></div>
+    <p id="ring-note"></p>
+    <ul id="workers"></ul>
+  </section>
+  <section>
+    <h2>Search latency</h2>
+    <div class="plot" id="latency"></div>
+    <p id="percentiles"></p>
+  </section>
+  <section>
+    <h2>Recent events</h2>
+    <ul id="events"></ul>
+  </section>
+</aside>
+<div id="tip" role="presentation" hidden></div>
+</body>
+</html>
